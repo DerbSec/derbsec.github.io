@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DerbSec – Cybersecurity community</title>
+<meta name="description" content="A free, volunteer-run Discord for everyone in cybersecurity: CTF teams, labs, projects, CV reviews, job leads and mentoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07130f; --panel:#0c1b15; --line:#1b3a2d; --g:#52c9a0; --g2:#2f9c78; --gold:#d6b866;
+  --text:#c9d9d0; --dim:#8aa59a;
+  --head:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:Inter,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.05rem;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem}
+.kick{font-family:var(--mono);text-transform:uppercase;letter-spacing:.3em;font-size:.75rem;color:var(--g);margin:0 0 1rem}
+.kick::before{content:"/// ";font-style:italic}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5.5vw,3.6rem);color:#fff;text-wrap:balance}
+.grad{background:linear-gradient(90deg,var(--g),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{text-align:center}
+.center p.sub{max-width:40rem;margin:1.2rem auto 0;color:var(--dim)}
+
+/* buttons */
+.btn{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:1rem 1.7rem;border:1px solid transparent;transition:box-shadow .2s,transform .2s}
+.btn.fill{background:linear-gradient(90deg,var(--g),var(--g2));color:#04130d;box-shadow:0 0 16px rgba(82,201,160,.15)}
+.btn.fill:hover{box-shadow:0 0 22px rgba(82,201,160,.28);transform:translateY(-1px)}
+.btn.line{border-color:var(--gold);color:var(--gold)}
+.btn.line:hover{background:rgba(255,210,74,.1)}
+.btns{display:flex;flex-wrap:wrap;gap:1rem}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0}
+.brand{text-decoration:none;display:flex;align-items:center;gap:.7rem}
+.brand img{width:32px;height:32px}
+.brand b{font-family:var(--head);font-weight:400;font-size:1.05rem;letter-spacing:.02em;color:#fff;display:block;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;color:var(--g);margin-top:.35rem}
+.links{display:none;gap:2rem}
+.links a{text-decoration:none;color:var(--text)}
+.links a:hover{color:var(--g)}
+@media(min-width:820px){.links{display:flex}}
+
+/* hero */
+.hero{position:relative;padding:3.5rem 0 0}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.hero h1{font-size:clamp(2.6rem,8.5vw,5.3rem);margin:.5rem 0 1.6rem}
+.hero-grid>*{min-width:0}
+.solid{display:block;color:#f2f5f1}.solid.alt{color:var(--gold)}
+.glitch{position:relative;display:block;color:#fff;text-shadow:-3px -2px 0 rgba(82,201,160,.7),3px 2px 0 rgba(214,184,102,.6)}
+.glitch.alt{color:var(--gold);text-shadow:-3px -2px 0 rgba(82,201,160,.65),3px 2px 0 rgba(255,255,255,.35)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+.glitch::before{color:var(--g);text-shadow:none;animation:gl1 6s infinite steps(1)}
+.glitch::after{color:var(--gold);text-shadow:none;animation:gl2 6s infinite steps(1)}
+@keyframes gl1{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}88%{clip-path:inset(12% 0 62% 0);transform:translate(-3px,0)}92%{clip-path:inset(58% 0 20% 0);transform:translate(3px,0)}96%{clip-path:inset(30% 0 48% 0);transform:translate(-2px,0)}}
+@keyframes gl2{0%,84%,100%{clip-path:inset(0 0 100% 0);transform:none}87%{clip-path:inset(40% 0 38% 0);transform:translate(3px,0)}91%{clip-path:inset(5% 0 80% 0);transform:translate(-3px,0)}95%{clip-path:inset(70% 0 8% 0);transform:translate(2px,0)}}
+@media (prefers-reduced-motion:reduce){.glitch::before,.glitch::after{animation:none}html{scroll-behavior:auto}}
+.hero p.lead{font-size:1.2rem;max-width:33rem;color:#aec6b9;margin:0 0 .6rem}
+.hero p.lead b{color:var(--g)}
+.orb{width:100%;max-width:460px;justify-self:center;filter:drop-shadow(0 0 30px rgba(82,201,160,.12))}
+.micro{margin:1rem 0 0;color:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.4rem;max-width:34rem;border:1px solid var(--line);background:rgba(7,26,17,.8);}
+.stats div{padding:1.1rem 1rem;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1;color:var(--g);}
+.stats div:nth-child(2) b{color:var(--gold);}
+.stats span{display:block;margin-top:.6rem;color:var(--dim)}
+.bar{margin-top:3.5rem;border-top:1px solid var(--line);padding:1rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--dim)}
+.bar span:nth-child(2){color:var(--g)}
+
+section{padding:5.5rem 0}
+.cards{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:3rem}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);padding:1.7rem 1.5rem 1.3rem;display:flex;flex-direction:column;gap:.7rem}
+.card.hot{border-color:var(--g);box-shadow:0 0 18px rgba(82,201,160,.1)}
+.card .tag{position:absolute;top:-12px;left:14px;background:linear-gradient(90deg,var(--g),var(--g2));color:#02130b;font-family:var(--mono);font-weight:700;letter-spacing:.2em;font-size:.65rem;padding:.3rem .7rem;text-transform:uppercase}
+.card h3{font-size:1.9rem;color:var(--g)}
+.card:nth-child(even) h3{color:var(--gold)}
+.card p{margin:0;color:#aec6b9;flex:1}
+.card .foot{border-top:1px solid var(--line);padding-top:.9rem;color:var(--dim)}
+
+.why{background:radial-gradient(40rem 20rem at 50% 0,rgba(82,201,160,.05),transparent 70%)}
+
+.rules{max-width:46rem;margin:3rem auto 0}
+.rule{display:grid;gap:.4rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.rule:last-child{border-bottom:1px solid var(--line)}
+@media(min-width:700px){.rule{grid-template-columns:90px 1fr;gap:1.5rem}}
+.rule .mono{color:var(--dim)}
+.rule b{color:#e8efea}
+.rule p{margin:0;color:#aec6b9}
+
+.team{display:grid;gap:2.5rem;align-items:center;margin-top:3rem;border:1px solid var(--line);background:var(--panel);padding:2rem}
+@media(min-width:800px){.team{grid-template-columns:240px 1fr}}
+.photo{width:220px;aspect-ratio:1;border:1px solid var(--g);background:var(--bg);display:grid;place-items:center;font-family:var(--head);font-size:3.2rem;color:var(--g);position:relative;overflow:hidden;justify-self:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.team h3{font-size:2.4rem;color:#fff;text-transform:none}
+.role{color:var(--gold);margin:.5rem 0 1rem}
+.team p.bio{max-width:38rem;margin:0;color:#aec6b9}
+.skills{list-style:none;padding:0;margin:1.2rem 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.skills li{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);padding:.25rem .7rem;color:var(--g)}
+.ulinks{display:flex;gap:1.6rem}
+.ulinks a{color:var(--g);text-decoration:none;border-bottom:1px solid var(--g)}
+
+.faq{display:grid;gap:1rem;max-width:46rem;margin:3rem auto 0;text-align:left}
+.faq div{border:1px solid var(--line);background:var(--panel);padding:1.2rem 1.4rem}
+.faq h3{font-family:var(--body);font-weight:700;text-transform:none;font-size:1.1rem;line-height:1.3;color:#fff}
+.faq p{margin:.4rem 0 0;color:#aec6b9}
+
+.final{background:radial-gradient(60rem 22rem at 50% 105%,rgba(82,201,160,.14),transparent 70%);padding:6rem 0 7rem}
+.final h2{font-size:clamp(3rem,10vw,6.2rem);max-width:14ch;margin:0 auto 1.8rem}
+.final .btns{justify-content:center}
+.final p.sub{max-width:34rem;margin:0 auto 2rem;color:#aec6b9}
+footer{padding:1.6rem 0;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="./imgs/DerbSec.png" alt=""><span><b>DERBSEC</b><small>CYBERSECURITY / COMMUNITY</small></span></a>
+    <div class="links mono"><a href="#about">About</a><a href="#inside">Inside</a><a href="#rules">Rules</a><a href="#team">Team</a><a href="#faq">FAQ</a></div>
+  </nav>
+</div>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="kick">Free / Volunteer-run / Discord</p>
+      <h1><span class="glitch" data-text="DERBSEC">DERBSEC</span><span class="glitch alt" data-text="COMMUNITY">COMMUNITY</span></h1>
+      <p class="lead">A Discord for <b>everyone in cybersecurity</b>, from students to seasoned pros.</p>
+      <p class="lead">Play CTFs as a team, share tools and write-ups, get your CV reviewed by people who hire, and hear about openings early.</p>
+      <div class="btns" style="margin-top:2rem">
+        <a class="btn fill" data-discord href="#">Join the Discord →</a>
+        <a class="btn line" href="#inside">Learn more</a>
+      </div>
+      <p class="mono micro">Free. Volunteer-run. Pseudonyms welcome.</p>
+      <div class="stats">
+        <div><b>0 €</b><span class="mono">Cost</span></div>
+        <div><b>100%</b><span class="mono">Volunteer</span></div>
+        <div><b>ALL</b><span class="mono">Levels</span></div>
+      </div>
+    </div>
+    <svg class="orb" viewBox="0 0 400 400" aria-hidden="true"><g fill="#19f09a" stroke="#19f09a" stroke-opacity=".38" stroke-width=".8" stroke-linejoin="round"><polygon points="335,135 281,144 294,83" fill-opacity="0.05"/><polygon points="91,153 65,135 106,83" fill-opacity="0"/><polygon points="164,70 106,83 167,54" fill-opacity="0.09"/><polygon points="136,323 167,346 106,317" fill-opacity="0"/><polygon points="305,192 335,135 350,200" fill-opacity="0"/><polygon points="228,121 233,54 294,83" fill-opacity="0.16"/><polygon points="281,144 228,121 294,83" fill-opacity="0"/><polygon points="65,135 71,157 50,200" fill-opacity="0.05"/><polygon points="91,153 71,157 65,135" fill-opacity="0.16"/><polygon points="71,157 100,174 50,200" fill-opacity="0"/><polygon points="100,174 71,157 91,153" fill-opacity="0.16"/><polygon points="147,140 91,153 106,83" fill-opacity="0"/><polygon points="164,70 147,140 106,83" fill-opacity="0"/><polygon points="147,140 100,174 91,153" fill-opacity="0"/><polygon points="104,272 136,323 106,317" fill-opacity="0.09"/><polygon points="294,178 281,144 335,135" fill-opacity="0.09"/><polygon points="305,192 294,178 335,135" fill-opacity="0"/><polygon points="335,265 343,212 350,200" fill-opacity="0"/><polygon points="343,212 305,192 350,200" fill-opacity="0"/><polygon points="228,121 200,72 233,54" fill-opacity="0.16"/><polygon points="233,54 200,72 167,54" fill-opacity="0.09"/><polygon points="200,72 164,70 167,54" fill-opacity="0"/><polygon points="222,133 200,72 228,121" fill-opacity="0.16"/><polygon points="200,72 147,140 164,70" fill-opacity="0"/><polygon points="65,265 78,263 106,317" fill-opacity="0"/><polygon points="78,263 104,272 106,317" fill-opacity="0.16"/><polygon points="100,174 111,197 50,200" fill-opacity="0"/><polygon points="294,178 247,161 281,144" fill-opacity="0.16"/><polygon points="247,161 228,121 281,144" fill-opacity="0.16"/><polygon points="247,161 222,133 228,121" fill-opacity="0.09"/><polygon points="294,317 296,278 335,265" fill-opacity="0"/><polygon points="254,291 296,278 294,317" fill-opacity="0"/><polygon points="136,323 174,322 167,346" fill-opacity="0"/><polygon points="254,291 207,275 230,268" fill-opacity="0.16"/><polygon points="147,140 186,156 177,178" fill-opacity="0"/><polygon points="247,161 186,156 222,133" fill-opacity="0.05"/><polygon points="200,72 186,156 147,140" fill-opacity="0.09"/><polygon points="186,156 200,72 222,133" fill-opacity="0"/><polygon points="94,248 65,265 50,200" fill-opacity="0.16"/><polygon points="94,248 78,263 65,265" fill-opacity="0"/><polygon points="111,197 94,248 50,200" fill-opacity="0.16"/><polygon points="78,263 94,248 104,272" fill-opacity="0.05"/><polygon points="147,140 114,186 100,174" fill-opacity="0.16"/><polygon points="114,186 111,197 100,174" fill-opacity="0"/><polygon points="94,248 119,215 104,272" fill-opacity="0"/><polygon points="119,215 94,248 111,197" fill-opacity="0.16"/><polygon points="296,278 316,252 335,265" fill-opacity="0.16"/><polygon points="316,252 343,212 335,265" fill-opacity="0"/><polygon points="289,265 254,291 230,268" fill-opacity="0.05"/><polygon points="289,265 296,278 254,291" fill-opacity="0"/><polygon points="289,265 316,252 296,278" fill-opacity="0.16"/><polygon points="160,301 174,322 136,323" fill-opacity="0"/><polygon points="104,272 160,301 136,323" fill-opacity="0.16"/><polygon points="230,335 207,275 254,291" fill-opacity="0"/><polygon points="230,335 294,317 233,346" fill-opacity="0.16"/><polygon points="230,335 254,291 294,317" fill-opacity="0"/><polygon points="207,275 230,335 188,283" fill-opacity="0.09"/><polygon points="230,335 174,322 188,283" fill-opacity="0.16"/><polygon points="167,346 230,335 233,346" fill-opacity="0.09"/><polygon points="174,322 230,335 167,346" fill-opacity="0.05"/><polygon points="119,215 182,267 104,272" fill-opacity="0.09"/><polygon points="182,267 160,301 104,272" fill-opacity="0.16"/><polygon points="240,207 289,265 230,268" fill-opacity="0.09"/><polygon points="186,156 240,207 177,178" fill-opacity="0.05"/><polygon points="251,190 240,207 247,161" fill-opacity="0.05"/><polygon points="240,207 186,156 247,161" fill-opacity="0"/><polygon points="174,322 184,282 188,283" fill-opacity="0"/><polygon points="160,301 184,282 174,322" fill-opacity="0"/><polygon points="182,267 184,282 160,301" fill-opacity="0"/><polygon points="188,266 207,275 188,283" fill-opacity="0.16"/><polygon points="184,282 188,266 188,283" fill-opacity="0.05"/><polygon points="188,266 184,282 182,267" fill-opacity="0.16"/><polygon points="162,193 182,267 119,215" fill-opacity="0.09"/><polygon points="162,193 188,266 182,267" fill-opacity="0.05"/><polygon points="240,207 162,193 177,178" fill-opacity="0.09"/><polygon points="240,207 289,207 289,265" fill-opacity="0.05"/><polygon points="289,265 289,207 316,252" fill-opacity="0.16"/><polygon points="343,212 289,207 305,192" fill-opacity="0"/><polygon points="316,252 289,207 343,212" fill-opacity="0"/><polygon points="289,207 294,178 305,192" fill-opacity="0.16"/><polygon points="207,275 207,259 230,268" fill-opacity="0.09"/><polygon points="188,266 207,259 207,275" fill-opacity="0"/><polygon points="207,259 240,207 230,268" fill-opacity="0.05"/><polygon points="207,259 162,193 240,207" fill-opacity="0"/><polygon points="162,193 207,259 188,266" fill-opacity="0.09"/><polygon points="273,196 240,207 251,190" fill-opacity="0.09"/><polygon points="273,196 289,207 240,207" fill-opacity="0"/><polygon points="289,207 273,196 294,178" fill-opacity="0"/><polygon points="273,196 247,161 294,178" fill-opacity="0.16"/><polygon points="273,196 251,190 247,161" fill-opacity="0.16"/><polygon points="131,200 162,193 119,215" fill-opacity="0.05"/><polygon points="131,200 119,215 111,197" fill-opacity="0.05"/><polygon points="114,186 131,200 111,197" fill-opacity="0.05"/><polygon points="133,193 131,200 114,186" fill-opacity="0.16"/><polygon points="143,189 147,140 177,178" fill-opacity="0.09"/><polygon points="162,193 143,189 177,178" fill-opacity="0.16"/><polygon points="143,189 114,186 147,140" fill-opacity="0.09"/><polygon points="143,189 133,193 114,186" fill-opacity="0"/><polygon points="131,200 143,189 162,193" fill-opacity="0"/><polygon points="143,189 131,200 133,193" fill-opacity="0.05"/></g><g fill="#c8ffe6"><circle cx="350" cy="200" r="2.2"/><circle cx="335" cy="265" r="3"/><circle cx="294" cy="317" r="3"/><circle cx="233" cy="346" r="1.6"/><circle cx="167" cy="346" r="1.6"/><circle cx="106" cy="317" r="3"/><circle cx="65" cy="265" r="3"/><circle cx="50" cy="200" r="2.2"/><circle cx="65" cy="135" r="3"/><circle cx="106" cy="83" r="3"/><circle cx="167" cy="54" r="3"/><circle cx="233" cy="54" r="2.2"/><circle cx="294" cy="83" r="2.2"/><circle cx="335" cy="135" r="3"/><circle cx="182" cy="267" r="2.2"/><circle cx="343" cy="212" r="3"/><circle cx="200" cy="72" r="2.2"/><circle cx="131" cy="200" r="1.6"/><circle cx="254" cy="291" r="2.2"/><circle cx="164" cy="70" r="2.2"/><circle cx="136" cy="323" r="1.6"/><circle cx="114" cy="186" r="3"/><circle cx="230" cy="335" r="1.6"/><circle cx="119" cy="215" r="2.2"/><circle cx="207" cy="275" r="1.6"/><circle cx="251" cy="190" r="1.6"/><circle cx="111" cy="197" r="2.2"/><circle cx="162" cy="193" r="1.6"/><circle cx="160" cy="301" r="3"/><circle cx="281" cy="144" r="1.6"/><circle cx="222" cy="133" r="2.2"/><circle cx="186" cy="156" r="2.2"/><circle cx="247" cy="161" r="2.2"/><circle cx="188" cy="266" r="1.6"/><circle cx="174" cy="322" r="1.6"/><circle cx="104" cy="272" r="2.2"/><circle cx="177" cy="178" r="2.2"/><circle cx="240" cy="207" r="3"/><circle cx="78" cy="263" r="2.2"/><circle cx="207" cy="259" r="1.6"/></g><rect x="260" y="96" width="110" height="3" fill="#ffd24a" opacity=".7"/><rect x="252" y="152" width="85" height="3" fill="#ffd24a" opacity=".7"/><rect x="158" y="214" width="59" height="3" fill="#19f09a" opacity=".7"/><rect x="130" y="262" width="59" height="3" fill="#19f09a" opacity=".7"/></svg>
+  </div>
+  <div class="bar mono"><span>Open to everyone</span><span>CTFs · Labs · Careers</span><span>Break it. Legally.</span></div>
+</div></header>
+
+<main>
+  <section id="inside"><div class="wrap center">
+    <p class="kick">What's inside</p>
+    <h2>Everything to <span class="grad">level up.</span></h2>
+    <p class="sub">Four things we do on the server, every week, run by members for members.</p>
+    <div class="cards" style="text-align:left">
+      <div class="card hot"><span class="tag">Start here</span><h3>Careers</h3><p>Job and internship leads at every level. CV reviews and mock interviews from people who hire.</p><div class="foot mono">Jobs · CV · Interviews</div></div>
+      <div class="card"><h3>Labs &amp; CTFs</h3><p>Form teams, work through challenges and share write-ups. Beginners get paired with someone experienced.</p><div class="foot mono">Teams · Write-ups</div></div>
+      <div class="card"><h3>Projects</h3><p>Build tools, scripts and research together, so your portfolio shows real work.</p><div class="foot mono">Build · Portfolio</div></div>
+      <div class="card"><h3>Mentoring</h3><p>Working professionals answer questions on certs, career moves and specialisation.</p><div class="foot mono">Ask a pro</div></div>
+    </div>
+  </div></section>
+
+  <section id="about" class="why"><div class="wrap center">
+    <p class="kick">Why it exists</p>
+    <h2>Nobody gets good <span class="grad">alone.</span></h2>
+    <p class="sub">Security moves fast and no one keeps up by themselves. DerbSec is a place where people at every level share what they know, review each other's work and pass along openings. Free, and run by volunteers.</p>
+  </div></section>
+
+  <section id="rules"><div class="wrap center">
+    <p class="kick">House rules</p>
+    <h2>Curious is good. Reckless is not.</h2>
+    <div class="rules" style="text-align:left">
+      <div class="rule"><span class="mono">Rule 01</span><p><b>Only touch what you're allowed to.</b> Labs, CTFs, training platforms, your own machines, or targets with written permission.</p></div>
+      <div class="rule"><span class="mono">Rule 02</span><p><b>No live malware, no stolen data.</b> Analysis happens in isolated VMs, and samples don't get posted here.</p></div>
+      <div class="rule"><span class="mono">Rule 03</span><p><b>Real job posts only.</b> Anything that smells like a scam gets removed and the poster banned.</p></div>
+      <div class="rule"><span class="mono">Rule 04</span><p><b>Be decent.</b> No harassment, hate or political fights. Nobody gets mocked for a basic question.</p></div>
+      <div class="rule"><span class="mono">Rule 05</span><p><b>Hide your personal info on CVs.</b> Remove your name and surname, address, phone number, email and any other personal details before posting. What's shared here stays here.</p></div>
+    </div>
+  </div></section>
+
+  <section id="team"><div class="wrap center">
+    <p class="kick">Who runs it</p>
+    <h2>Meet <span class="grad" style="text-transform:none">Im0s.</span></h2>
+    <div class="team" style="text-align:left">
+      <!-- PHOTO: add "photo.jpg" next to index.html. Until then your initials show. -->
+      <div class="photo"><span>I0</span><img src="./imgs/Logo-Im0s.png" alt="Photo of Im0s" onerror="this.remove()"></div>
+      <div>
+        <h3>Im0s</h3>
+        <p class="role mono">Cybersecurity consultant &amp; pentester</p>
+        <p class="bio">I'm a Cybersecurity Consultant focused on penetration testing, covering web applications, Active Directory, mobile platforms, and cloud environments. My work also includes EDR/AV evasion research and reverse engineering. I publish technical write-ups under the alias im0s / RFC6592.</p>
+        <ul class="skills" aria-label="Skills"><li>Web application pentesting</li><li>Active Directory</li><li>Mobile</li><li>Cloud</li><li>EDR/AV evasion research</li><li>Reverse engineering</li></ul>
+        <div class="ulinks mono"><a href="https://im0s.com" target="_blank" rel="noopener">Blog</a><a href="https://linkedin.com/in/sami-ezzayri" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap center">
+    <p class="kick">FAQ</p>
+    <h2>Quick <span class="grad">answers.</span></h2>
+    <div class="faq">
+      <div><h3>Do I need experience?</h3><p>No. Beginners and working professionals share the same channels.</p></div>
+      <div><h3>Do you teach hacking?</h3><p>We teach offensive security so people can defend better, always inside legal limits. In Belgium, the Centre for Cybersecurity (CCB) has a framework for reporting vulnerabilities.</p></div>
+      <div><h3>Who can join?</h3><p>Anyone who wants to learn or help, within the rules. We pay extra attention to students who face more obstacles getting into the field.</p></div>
+    </div>
+  </div></section>
+
+  <section class="final center"><div class="wrap">
+    <p class="kick">Ready?</p>
+    <h2><span class="glitch" data-text="FIND YOUR">FIND YOUR</span><span class="glitch alt" data-text="DERB.">DERB.</span></h2>
+    <p class="sub"><em>Derb</em> means “path” in Arabic. Whatever your level or specialty, come walk yours with people who share what they know.</p>
+    <div class="btns">
+      <a class="btn fill" data-discord href="#">Join the Discord →</a>
+      <a class="btn line" href="#rules">Read the rules →</a>
+    </div>
+    <p class="mono micro">Free. Volunteer-run. Pseudonyms welcome.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">DerbSec is an independent volunteer initiative, not affiliated with any company or official organisation.</div></footer>
+
+<script>
+  var DISCORD_LINK = "https://discord.gg/p8tvCeQqVX";
+  document.querySelectorAll("[data-discord]").forEach(function (a) { a.href = DISCORD_LINK; });
+</script>
+</body>
+</html>
